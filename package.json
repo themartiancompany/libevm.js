@@ -2,7 +2,7 @@
   "name":
     "libevm",
   "version":
-    "0.0.62",
+    "0.0.63",
   "description":
     "Library providing useful functions to write native applications interacting with EVM-compatible blockchain networks.",
   "funding": {
@@ -31,6 +31,9 @@
     "themartiancompany",
     "dogeos",
     "ethereum",
+    "ethereum-blockchains",
+    "ethereum-chains",
+    "ethereum-data",
     "evmfs",
     "libevm",
     "evm-toolchain"
@@ -61,7 +64,7 @@
     "brace-expansion":
       "^5.0.9",
     "crash-js-webpack":
-      "^0.0.102",
+      "^0.0.103",
     "fast-uri":
       "^4.1.2",
     "eslint":
@@ -79,11 +82,11 @@
   },
   "dependencies": {
     "libcrash-js":
-      "npm:crash-js@^1000000000000041.1000000000000001.1000000000000001",
+      "npm:crash-js@^1000000000000042.1000000000000001.1000000000000001",
     "evm-chains-info":
-      "^0.0.45",
+      "^0.0.46",
     "evm-wallet":
-      "npm:evm-wallet.js@^0.0.110",
+      "npm:evm-wallet.js@^0.0.111",
     "ws":
       "^8.23.1",
     "yargs":
@@ -91,9 +94,9 @@
   },
   "overrides": {
     "evm-chains-info":
-      "^0.0.45",
+      "^0.0.46",
     "evm-wallet":
-      "npm:evm-wallet.js@^0.0.110",
+      "npm:evm-wallet.js@^0.0.111",
     "libevm":
       ".",
     "ws":

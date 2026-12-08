@@ -3492,36 +3492,56 @@ async function
   const
     _global =
       _global_get();
-  if ( typeof(
-         _wallet_app) == "undefined" ||
+  const
+    _wallet_app_type =
+      typeof(
+        _wallet_app);
+  if ( _wallet_app_type === "undefined" ||
        _wallet_app == "" ) {
-      _wallet_app =
-        "evm-wallet";
+    _wallet_app =
+      "evm-wallet";
   }
-  if ( typeof(
-         _wallet_name) == "undefined" ||
+  const
+    _wallet_name_type =
+      typeof(
+        _wallet_name);
+  if ( _wallet_name_type === "undefined" ||
        _wallet_name == "" ) {
-      _wallet_name =
-        "default";
+    _wallet_name =
+      "default";
   }
-  if ( typeof(
-         _call_auth) == "undefined" ||
+  const
+    _call_auth_type =
+      typeof(
+        _call_auth);
+  if ( _call_auth_type === "undefined" ||
        _call_auth == "" ) {
-      _call_auth =
-        "y";
+    _call_auth =
+      "y";
   }
-  if ( typeof(
-         _qr_support) == "undefined" ||
+  const
+    _qr_support_type =
+      typeof(
+        _qr_support);
+  if ( _qr_support_type === "undefined" ||
        _qr_support == "" ) {
-      _qr_support =
-        "n";
+    _qr_support =
+      "n";
   }
-  if ( typeof(
-         _target_networks) == "undefined" ||
+  const
+    _target_networks_type =
+      typeof(
+        _target_networks);
+  if ( _target_networks_type === "undefined" ||
        _target_networks == "" ) {
-      _target_networks = [
-        1
-      ];
+    _msg =
+      "Target networks not set, " +
+      "setting network with chain ID 1.";
+    _msg_info(
+      _msg);
+    _target_networks = [
+      1
+    ];
   }
   _wallet_address =
     "";
@@ -3690,11 +3710,13 @@ async function
       {};
   _rpc =
     {};
-  _msg =
-    `Getting RPCs for networks ` +
-    `'${_target_networks}'.`;
-  _msg_info(
-    _msg);
+  if ( _verbose === "y" ) {
+    _msg =
+      `Getting RPCs for networks ` +
+      `'${_target_networks}'.`;
+    _msg_info(
+      _msg);
+  }
   for ( _network of _target_networks ) {
     _network_type =
       typeof(
@@ -3712,22 +3734,26 @@ async function
           "n";
       }
       else {
-        _msg =
-          `Network is the string ` +
-          `'${_network}', ` +
-          `retrieving info.`;
-        _msg_info(
-          _msg);
+        if ( _verbose === "y" ) {
+          _msg =
+            `Network is the string ` +
+            `'${_network}', ` +
+            `retrieving info.`;
+          _msg_info(
+            _msg);
+        }
         _info_retrieve =
           "y";
       }
     }
     else if ( _network_type == "number" ) {
-      _msg =
-        `Network is the number '${_network}', ` +
-        `retrieving info.`;
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          `Network is the number '${_network}', ` +
+          `retrieving info.`;
+        _msg_info(
+          _msg);
+      }
       _info_retrieve =
         "y";
     }
@@ -3741,6 +3767,9 @@ async function
       throw _msg;
     }
     if ( _info_retrieve == "y" ) {
+      const
+        _user_level =
+          "n";
       _evm_chains_info_args = [
         "get",            // command
         "id",             // input type 
@@ -3753,7 +3782,8 @@ async function
         "n",              // all networks
         _network,
         [],               // db paths
-        "n"
+        _user_level,
+        _verbose
       ];
       if ( _verbose == "y" ) {
         _msg =
@@ -3761,7 +3791,7 @@ async function
           `with arguments:`;
         _msg_info(
           _msg);
-        if ( _quiet != "y" ) {
+        if ( _quiet === "n" ) {
           _echo(
             _evm_chains_info_args);
         }
@@ -3790,11 +3820,12 @@ async function
           0];
     }
   }
-  _msg =
-    `Obtained RPCs`;
-  _msg_info(
-    _msg);
-  if ( _quiet != "y" ) {
+  if ( _verbose === "y" &&
+       _quiet === "n" ) {
+    _msg =
+      `Obtained RPCs`;
+    _msg_info(
+      _msg);
     _echo(
       _rpc_results);
   }
