@@ -113,8 +113,7 @@ const
   _path_join =
     _libcrash._path_join;
 /* global
-     _require:
-       writable */
+     _require */
 const
   _require =
     _libcrash._require;
@@ -124,6 +123,11 @@ const
 const
   _set =
     _libcrash._set;
+/* global
+     _verbose_check */
+const
+  _verbose_check =
+    _libcrash._verbose_check;
 const
   _evm_chains_info_module =
     await _require(
@@ -3662,7 +3666,8 @@ async function
 
 async function
   _rpc_get(
-    _target_networks) {
+    _target_networks,
+    _verbose) {
   let
     _evm_chains_info_args,
     _info_retrieve,
@@ -3670,6 +3675,9 @@ async function
     _network,
     _network_type,
     _rpc;
+  _verbose =
+    _verbose_check(
+      _verbose);
   const
     _global =
       _global_get();
@@ -3747,14 +3755,16 @@ async function
         [],               // db paths
         "n"
       ];
-      _msg =
-        "Running '_evm_chains_info' " +
-        `with arguments:`;
-      _msg_info(
-        _msg);
-      if ( _quiet != "y" ) {
-        _echo(
-          _evm_chains_info_args);
+      if ( _verbose == "y" ) {
+        _msg =
+          "Running '_evm_chains_info' " +
+          `with arguments:`;
+        _msg_info(
+          _msg);
+        if ( _quiet != "y" ) {
+          _echo(
+            _evm_chains_info_args);
+        }
       }
       try {
         _rpc_results[
