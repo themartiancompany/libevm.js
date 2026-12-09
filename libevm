@@ -354,7 +354,8 @@ async function
     _contracts_package,
     _user_level,
     _configuration_format,
-    _config_file_path) {
+    _config_file_path,
+    _verbose) {
   let
     _contracts_fs_get,
     _contracts_package_get,
@@ -362,6 +363,22 @@ async function
     _evm_contracts_tools,
     _msg,
     _abi_get;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   _abi_get =
     false;
   const
@@ -411,7 +428,8 @@ async function
       _contracts_package_module_check_args = [
         _contracts_package_module,
         _contracts_package,
-        _app
+        _app,
+        _verbose
       ];
     try {
       _contracts_package_module =
@@ -640,7 +658,8 @@ async function
     _contracts_package,
     _user_level,
     _configuration_format,
-    _config_file_path) {
+    _config_file_path,
+    _verbose) {
   let
     _contracts_fs_get,
     _contracts_package_get,
@@ -648,6 +667,22 @@ async function
     _evm_contracts_tools,
     _msg,
     _bytecode_get;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   _bytecode_get =
     false;
   const
@@ -697,7 +732,8 @@ async function
       _contracts_package_module_check_args = [
         _contracts_package_module,
         _contracts_package,
-        _app
+        _app,
+        _verbose
       ];
     try {
       _contracts_package_module =
@@ -926,7 +962,8 @@ async function
     _contracts_package,
     _user_level,
     _configuration_format,
-    _config_file_path) {
+    _config_file_path,
+    _verbose) {
   let
     _contracts_fs_get,
     _contracts_package_get,
@@ -934,33 +971,55 @@ async function
     _evm_contracts_tools,
     _msg,
     _compiler_output_get;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   _compiler_output_get =
     false;
   const
     _compiler_output_type =
       typeof(
         _compiler_output);
-  _msg =
-    "Checking validity of contract compiler " +
-    `output path '${_compiler_output}'.`;
-  _msg_info(
-    _msg);
-  if ( _compiler_output_type === "undefined" ) {
+  if ( _verbose === "y" ) {
     _msg =
-      "Contract compiler output undefined, " +
-      "auto-detecting.";
+      "Checking validity of contract compiler " +
+      `output path '${_compiler_output}'.`;
     _msg_info(
       _msg);
+  }
+  if ( _compiler_output_type === "undefined" ) {
+    if ( _verbose === "y" ) {
+      _msg =
+        "Contract compiler output undefined, " +
+        "auto-detecting.";
+      _msg_info(
+        _msg);
+    }
     _compiler_output_get =
       true;
   }
   else if ( _compiler_output_type === "string" ) {
     if ( _compiler_output.length < 1 ) {
-      _msg =
-        "Contract compiler output not specified, " +
-        "auto-detecting.";
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Contract compiler output not specified, " +
+          "auto-detecting.";
+        _msg_info(
+          _msg);
+      }
       _compiler_output_get =
         true;
     }
@@ -983,7 +1042,8 @@ async function
       _contracts_package_module_check_args = [
         _contracts_package_module,
         _contracts_package,
-        _app
+        _app,
+        _verbose
       ];
     try {
       _contracts_package_module =
@@ -1022,32 +1082,50 @@ async function
           _network,            // chain id
           _version
         ];
-      _msg =
-        "Running '_data_get' with arguments:";
-      _msg_info(
-        _msg);
-      const
-        _global =
-          _global_get();
-      const
-        _quiet =
-          _global[
-            "quiet"];
-      if ( _quiet == "n" ) {
-        _echo(
-          _data_get_args);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Running '_data_get' with arguments:";
+        _msg_info(
+          _msg);
+        const
+          _global =
+            _global_get();
+        const
+          _quiet =
+            _global[
+              "quiet"];
+        if ( _quiet == "n" ) {
+          _echo(
+            _data_get_args);
+        }
       }
-      _compiler_output =
-        _data_get.apply(
-          null,
+      try {
+        _compiler_output =
+          _data_get.apply(
+            null,
+            _data_get_args);
+      }
+      catch(
+        _error) {
+        _msg =
+          "Error running '_data_get' " +
+          "with arguments:";
+        _msg_error(
+          _msg,
+          0);
+        _echo2(
           _data_get_args);
+        _echo2(
+          _error);
+        throw _error;
+      }
     }
     if ( _contracts_fs_get ) {
+      _evm_contracts_tools =
+        _get(
+          "_evm_contracts",
+          "tools");
       try {
-        _evm_contracts_tools =
-          _get(
-            "_evm_contracts",
-            "tools");
         _evm_contracts_tools =
           await _evm_contracts_tools_check(
             _evm_contracts_tools);
@@ -1224,10 +1302,27 @@ function
 
 function
   _wallet_app_check(
-    _wallet_app) {
+    _wallet_app,
+    _verbose) {
   let
     _msg,
     _wallet_app_get;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   const
     _wallet_app_type =
       typeof(
@@ -1252,11 +1347,13 @@ function
         true;
     }
     else {
-      _msg =
-        "Wallet application is " +
-        `'${_wallet_app}'.`;
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Wallet application is " +
+          `'${_wallet_app}'.`;
+        _msg_info(
+          _msg);
+      }
     }
   }
   else {
@@ -1283,10 +1380,27 @@ function
 
 function
   _wallet_name_check(
-    _wallet_name) {
+    _wallet_name,
+    _verbose) {
   let
     _msg,
     _wallet_name_get;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   const
     _wallet_name_type =
       typeof(
@@ -1311,11 +1425,13 @@ function
         true;
     }
     else {
-      _msg =
-        "Wallet name is " +
-        `'${_wallet_name}'.`;
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Wallet name is " +
+          `'${_wallet_name}'.`;
+        _msg_info(
+          _msg);
+      }
     }
   }
   else {
@@ -1342,10 +1458,27 @@ function
 
 function
   _qr_support_check(
-    _qr_support) {
+    _qr_support,
+    _verbose) {
   let
     _msg,
     _qr_support_get;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   const
     _qr_support_type =
       typeof(
@@ -1353,21 +1486,25 @@ function
   _qr_support_get =
     false;
   if ( _qr_support_type === "undefined" ) {
-    _msg =
-      "Quantum Resistance support undefined, " +
-      "auto-detecting.";
-    _msg_info(
-      _msg);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Quantum Resistance support undefined, " +
+        "auto-detecting.";
+      _msg_info(
+        _msg);
+    }
     _qr_support_get =
       true;
   }
   else if ( _qr_support_type === "string" ) {
     if (_qr_support.length < 1 ) {
-      _msg =
-        "Quantum Resistance support not set, " +
-        "auto-detecting.";
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Quantum Resistance support not set, " +
+          "auto-detecting.";
+        _msg_info(
+          _msg);
+      }
       _qr_support_get =
         true;
     }
@@ -1384,11 +1521,13 @@ function
       throw _msg;
       }
       else {
-        _msg =
-          "Quantum support is " +
-          `'${_qr_support}'.`;
-        _msg_info(
-          _msg);
+        if ( _verbose === "y" ) {
+          _msg =
+            "Quantum support is " +
+            `'${_qr_support}'.`;
+          _msg_info(
+            _msg);
+	}
       }
     }
   }
@@ -1405,11 +1544,13 @@ function
   if ( _qr_support_get ) {
     _qr_support =
       "n";
-    _msg =
-      "Set Quantum Support to " +
-      `'${_qr_support}'.`;
-    _msg_info(
-      _msg);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Set Quantum Support to " +
+        `'${_qr_support}'.`;
+      _msg_info(
+        _msg);
+    }
   }
   return _qr_support;
 }
@@ -1420,43 +1561,114 @@ function
     _wallet_name,
     _qr_support) {
   let
+    _msg,
     _wallet_app_get,
     _wallet_dir,
     _wallet_name_get;
-  _wallet_app =
-    _wallet_app_check(
-      _wallet_app);
-  _wallet_name =
-    _wallet_name_check(
-      _wallet_name);
-  _qr_support =
-    _qr_support_check(
-      _qr_support);
+  const
+    _wallet_app_check_args = [
+      _wallet_app,
+      _verbose
+    ];
+  try {
+    _wallet_app =
+      _wallet_app_check.apply(
+        null,
+        _wallet_app_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_wallet_app_check' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _wallet_app_check_args);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  const
+    _wallet_name_check_args = [
+      _wallet_name,
+      _verbose
+    ];
+  try {
+    _wallet_name =
+      _wallet_name_check.apply(
+        null,
+        _wallet_name_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_wallet_name_check' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _wallet_name_check_args);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  const
+    _qr_support_check_args = [
+      _qr_support,
+      _verbose
+    ];
+  try {
+    _qr_support =
+      _qr_support_check.apply(
+        null,
+        _qr_support_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_qr_support_check' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _qr_support_check_args);
+    _echo2(
+      _error);
+    throw _error;
+  }
   const
     _home =
       _homedir_get();
   _wallet_dir =
-    _path_join( [
+    _path_join([
       _home,
       ".config",
-      _wallet_app ]);
+      _wallet_app
+    ]);
   if ( _qr_support == "y" ) {
     _wallet_dir =
-      _path_join( [
+      _path_join([
         _wallet_dir,
-        "qr" ]);
+        "qr"
+      ]);
   }
   const
     _path =
-      _path_join( [
+      _path_join([
         _wallet_dir,
-        `${_wallet_name}.dat` ]);
-  const
+        `${_wallet_name}.dat`
+      ]);
+  if ( _verbose === "y" ) {
     _msg =
       "Wallet path is " +
       `'${_path}'`;
-  _msg_info(
-    _msg);
+    _msg_info(
+      _msg);
+  }
   return _path;
 }
 
@@ -2026,9 +2238,22 @@ async function
   let
     _import,
     _msg;
-  _verbose =
-    _verbose_check(
-      _verbose);
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   _import =
     false;
   const
@@ -2111,7 +2336,8 @@ async function
     _contract_version,
     _configuration_format,
     _user_level,
-    _deployments_dir) {
+    _deployments_dir,
+    _verbose) {
   let
     _contract_address_get,
     _contract_address_type,
@@ -2121,44 +2347,79 @@ async function
     _config_file_path,
     _evm_contracts_tools,
     _msg;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   _contract_address_get =
     false;
   _contract_address_type =
     typeof(
       _contract_address);
   if ( _contract_address_type === "undefined" ) {
-    _msg =
-      "Contract address is undefined, " +
-      "auto-detecting.";
-    _msg_info(
-      _msg);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Contract address is undefined, " +
+        "auto-detecting.";
+      _msg_info(
+        _msg);
+    }
     _contract_address_get =
       true;
   }
   else if ( _contract_address_type === "string" ) {
     if ( _contract_address.length < 1 ) {
-      _msg =
-        "Contract address is an empty string, " +
-        "auto-detecting.";
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Contract address is an empty string, " +
+          "auto-detecting.";
+        _msg_info(
+          _msg);
+      }
       _contract_address_get =
         true;
     }
   }
   else if ( _contract_address_type === "object" ) {
-    const
-      _contract_address_keys =
-        Object.keys(
-          _contract_address);
-    if ( _contract_address_keys.length < 1 ) {
-      _msg =
-        "Contract address is an empty object, " +
-        "auto-detecting.";
-      _msg_info(
-        _msg);
+    if ( _contract_address === null ) {
+      if ( _verbose === "y" ) {
+        _msg =
+          "Contract address is 'null', " +
+          "auto-detecting.";
+        _msg_info(
+          _msg);
+      }
       _contract_address_get =
         true;
+    }
+    else {
+      const
+        _contract_address_keys =
+          Object.keys(
+            _contract_address);
+      if ( _contract_address_keys.length < 1 ) {
+        if ( _verbose === "y" ) {
+          _msg =
+            "Contract address is an empty object, " +
+            "auto-detecting.";
+          _msg_info(
+            _msg);
+        }
+        _contract_address_get =
+          true;
+      }
     }
   }
   else {
@@ -2171,12 +2432,14 @@ async function
     throw _msg;
   }
   if ( _contract_address_get ) {
-    _msg =
-      "Auto-detecting contract address for " +
-      `contract '${_contract_name}' at ` +
-      `version '${_contract_version}'.`;
-    _msg_info(
-      _msg);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Auto-detecting contract address for " +
+        `contract '${_contract_name}' at ` +
+        `version '${_contract_version}'.`;
+      _msg_info(
+        _msg);
+    }
     _contracts_package_get =
       false;
     const
@@ -2184,6 +2447,7 @@ async function
         _contracts_package_module,
         _contracts_package,
         _app,
+        _verbose
       ];
     try {
       _contracts_package_module =
@@ -2220,7 +2484,8 @@ async function
           _network,
           _configuration_format,
           _contracts_package,
-          _user_level
+          _user_level,
+          _verbose
         ];
       try {
         _contract_version =
@@ -2246,7 +2511,7 @@ async function
         "Selected auto-detecting contract " +
         "address but both the '_contract_package_get' " +
         "and the '_contracts_fs_get' switches are off.";
-      _msg_info(
+      _msg_warning(
         _msg);
     }
     if ( _contracts_package_get ) {
@@ -2259,28 +2524,50 @@ async function
           "contract-address",  // data type
           "object",            // output type
           _network,            // chain id
-          _contract_version
+          _contract_version,
+          _verbose
         ];
-      _msg =
-        "Running '_data_get' with arguments:";
-      _msg_info(
-        _msg);
-      const
-        _global =
-          _global_get();
-      const
-        _quiet =
-          _global[
-            "quiet"];
-      if ( _quiet == "n" ) {
-        _echo(
-          _data_get_args);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Running '_data_get' with arguments:";
+        _msg_info(
+          _msg);
+        const
+          _global =
+            _global_get();
+        const
+          _quiet =
+            _global[
+              "quiet"];
+        if ( _quiet == "n" ) {
+          _echo(
+            _data_get_args);
+        }
       }
-      _contract_address =
-        _data_get.apply(
-          null,
-          _data_get_args)[
-            _contract_version];
+      try {
+       const
+         _data =
+           _data_get.apply(
+             null,
+             _data_get_args);
+       _contract_address =
+         _data[
+           _contract_version];
+      }
+      catch(
+        _error) {
+        _msg =
+          "Error running '_data_get' "  +
+          "with arguments:";
+        _msg_error(
+          _msg,
+          0);
+        _echo2(
+          _data_get_args);
+        _echo2(
+          _error);
+        throw _error;
+      }
     }
     if ( _contracts_fs_get ) {
       try {
@@ -2309,15 +2596,41 @@ async function
       const
         _app_check =
           _evm_contracts_tools._app_check;
-      _app =
-        _app_check(
-          _app);
+      try {
+        _app =
+          _app_check(
+            _app);
+      }
+      catch(
+        _error) {
+        _msg =
+          "Error running '_app_check'.";
+        _msg_error(
+          _msg,
+          0);
+        _echo2(
+          _error);
+        throw _error;
+      }
       const
         _configuration_format_check =
           _evm_contracts_tools._configuration_format_check;
-      _configuration_format =
-        _configuration_format_check(
-          _configuration_format);
+      try {
+        _configuration_format =
+          _configuration_format_check(
+            _configuration_format);
+      }
+      catch(
+        _error) {
+        _msg =
+          "Error running '_configuration_format_check'.";
+        _msg_error(
+          _msg,
+          0);
+        _echo2(
+          _error);
+        throw _error;
+      }
       const
         _config_file_path_check =
           _evm_contracts_tools._config_file_path_check;
@@ -2365,7 +2678,8 @@ async function
           _contract_version,
           _user_level,
           _configuration_format,
-          _deployments_dir
+          _deployments_dir,
+          _verbose
         ];
       try {
         _contract_address =
@@ -2413,11 +2727,28 @@ async function
 async function
   _contracts_package_check(
     _contracts_package,
-    _app) {
+    _app,
+    _verbose) {
   let
     _contracts_package_get,
     _evm_contracts_tools,
     _msg;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   _contracts_package_get =
     false;
   const
@@ -2519,7 +2850,24 @@ async function
   _contracts_package_module_check(
     _contracts_package_module,
     _contracts_package,
-    _app) {
+    _app,
+    _verbose) {
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   let
     _contracts_package_module_get,
     _msg;
@@ -2530,26 +2878,30 @@ async function
       typeof(
         _contracts_package_module);
   if ( _contracts_package_module_type === "undefined" ) {
-    _msg =
-      "Contracts package module " +
-      `'${_contracts_package}' for ` +
-      `LibEVM application '${_app}' undefined, ` +
-      "initializing.";
-    _msg_info(
-      _msg);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Contracts package module " +
+        `'${_contracts_package}' for ` +
+        `LibEVM application '${_app}' undefined, ` +
+        "initializing.";
+      _msg_info(
+        _msg);
+    }
     _contracts_package_module_get =
       true;
   }
   else if ( _contracts_package_module_type === "string" ) {
     if ( _contracts_package_module.length < 1 ) {
-      _msg =
-        "Contracts package module " +
-        `'${_contracts_package}' for ` +
-        `LibEVM application '${_app}' ` +
-        "contracts package module is an empty string, " +
-        "initializing.";
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Contracts package module " +
+          `'${_contracts_package}' for ` +
+          `LibEVM application '${_app}' ` +
+          "contracts package module is an empty string, " +
+          "initializing.";
+        _msg_info(
+          _msg);
+      }
       _contracts_package_module_get =
         true;
     }
@@ -2574,7 +2926,8 @@ async function
      const
       _contracts_package_check_args = [
         _contracts_package,
-        _app
+        _app,
+        _verbose,
       ];
     try {
       _contracts_package =
@@ -2609,7 +2962,8 @@ async function
     _network,
     _configuration_format,
     _contracts_package,
-    _user_level) {
+    _user_level,
+    _verbose) {
   let
     _config_file_path,
     _contracts_fs_get,
@@ -2618,23 +2972,43 @@ async function
     _evm_contracts_tools,
     _msg,
     _version_get;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   _version_get =
     false;
   const
     _version_type =
       typeof(
         _version);
-  _msg =
-    "Checking validity of contract " +
-    `version '${_version}'.`;
-  _msg_info(
-    _msg);
-  if ( _version_type === "undefined" ) {
+  if ( _verbose === "y" ) {
     _msg =
-      "Version undefined, " +
-      "auto-detecting.";
+      "Checking validity of contract " +
+      `version '${_version}'.`;
     _msg_info(
       _msg);
+  }
+  if ( _version_type === "undefined" ) {
+    if ( _verbose === "y" ) {
+      _msg =
+        "Version undefined, " +
+        "auto-detecting.";
+      _msg_info(
+        _msg);
+    }
     _version_get =
       true;
   }
@@ -2667,7 +3041,8 @@ async function
       _contracts_package_module_check_args = [
         _contracts_package_module,
         _contracts_package,
-        _app
+        _app,
+        _verbose
       ];
     try {
       _contracts_package_module =
@@ -2706,20 +3081,22 @@ async function
           _network,            // chain id
           _version
         ];
-      _msg =
-        "Running '_data_get' with arguments:";
-      _msg_info(
-        _msg);
-      const
-        _global =
-          _global_get();
-      const
-        _quiet =
-          _global[
-            "quiet"];
-      if ( _quiet == "n" ) {
-        _echo(
-          _data_get_args);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Running '_data_get' with arguments:";
+        _msg_info(
+          _msg);
+        const
+          _global =
+            _global_get();
+        const
+          _quiet =
+            _global[
+              "quiet"];
+        if ( _quiet == "n" ) {
+          _echo(
+            _data_get_args);
+        }
       }
       _version =
         _data_get.apply(
@@ -2849,11 +3226,28 @@ async function
     _user_level,
     _deployments_dir,
     _contracts_package,
-    _configuration_format) {
+    _configuration_format,
+    _verbose) {
   let
     _contract_address,
     _field,
     _msg;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   const
     _fields = [
       "address",
@@ -2875,7 +3269,8 @@ async function
       _network,
       _configuration_format,
       _contracts_package,
-      _user_level
+      _user_level,
+      _verbose
     ];
   try {
     [ _contract_version ] =
@@ -2897,11 +3292,13 @@ async function
       _error);
     throw _error;
   }
-  _msg =
-    "Obtained contract version " +
-    `'${_contract_version}'.`;
-  _msg_info(
-    _msg);
+  if ( _verbose === "y" ) {
+    _msg =
+      "Obtained contract version " +
+      `'${_contract_version}'.`;
+    _msg_info(
+      _msg);
+  }
   // _contract_address =
   //   _get(
   //     _contract_short_name,
@@ -2970,13 +3367,30 @@ async function
     _deployments_dir,
     _contracts_package,
     _configuration_format,
-    _config_file_path) {
+    _config_file_path,
+    _verbose) {
   let
     _contract_abi,
     _contract_bytecode,
     _contract_compiler_output,
     _field,
     _msg;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   const
     _fields = [
       "abi",
@@ -3003,7 +3417,8 @@ async function
       _contracts_package,
       _user_level,
       _configuration_format,
-      _config_file_path
+      _config_file_path,
+      _verbose
     ];
   try {
     _contract_abi =
@@ -3025,11 +3440,13 @@ async function
       _error);
     throw _error;
   }
-  _msg =
-    "Obtained contract ABI " +
-    `'${_contract_abi}'.`;
-  _msg_info(
-    _msg);
+  if ( _verbose === "y" ) {
+    _msg =
+      "Obtained contract ABI " +
+      `'${_contract_abi}'.`;
+    _msg_info(
+      _msg);
+  }
   const
     _contract_bytecode_check_args = [
       _contract_bytecode,
@@ -3044,7 +3461,8 @@ async function
       _contracts_package,
       _user_level,
       _configuration_format,
-      _config_file_path
+      _config_file_path,
+      _verbose
     ];
   try {
     _contract_bytecode =
@@ -3066,11 +3484,13 @@ async function
       _error);
     throw _error;
   }
-  _msg =
-    "Obtained contract bytecode " +
-    `'${_contract_bytecode}'.`;
-  _msg_info(
-    _msg);
+  if ( _verbose === "y" ) {
+    _msg =
+      "Obtained contract bytecode " +
+      `'${_contract_bytecode}'.`;
+    _msg_info(
+      _msg);
+  }
   const
     _contract_compiler_output_check_args = [
       _contract_compiler_output,
@@ -3085,7 +3505,8 @@ async function
       _contracts_package,
       _user_level,
       _configuration_format,
-      _config_file_path
+      _config_file_path,
+      _verbose
     ];
   try {
     _contract_compiler_output =
@@ -3107,18 +3528,20 @@ async function
       _error);
     throw _error;
   }
-  _msg =
-    "Obtained contract compiler output " +
-    `'${_contract_compiler_output}'.`;
-  _msg_info(
-    _msg);
-  _msg =
-    `Selected contract '${_contract_name}' ` +
-    `with ABI '${_contract_abi}', bytecode ` +
-    `'${_contract_bytecode}' and compiler ` +
-    `'${_contract_compiler_output}'.`;
-  _msg_info(
-    _msg);
+  if ( _verbose === "y" ) {
+    _msg =
+      "Obtained contract compiler output " +
+      `'${_contract_compiler_output}'.`;
+    _msg_info(
+      _msg);
+    _msg =
+      `Selected contract '${_contract_name}' ` +
+      `with ABI '${_contract_abi}', bytecode ` +
+      `'${_contract_bytecode}' and compiler ` +
+      `'${_contract_compiler_output}'.`;
+    _msg_info(
+      _msg);
+  }
   _set(
     _contract_short_name,
     "abi",
@@ -3416,11 +3839,6 @@ async function
         await _evm_contract_deployments_dir.apply(
           null,
           _evm_contract_deployments_dir_args);
-      _msg =
-        "Obtained deployments directory " +
-        `'${_deployments_dir}'.`;
-      _msg_info(
-        _msg);
     }
     catch(
       _error) {
@@ -3436,6 +3854,13 @@ async function
         _error);
       throw _error;
     }
+    if ( _verbose === "y" ) {
+      _msg =
+        "Obtained deployments directory " +
+        `'${_deployments_dir}'.`;
+      _msg_info(
+        _msg);
+    }
   }
   return _deployments_dir;
 }
@@ -3447,9 +3872,22 @@ async function
   let
     _deployments_dir,
     _msg;
-  _verbose =
-    _verbose_check(
-      _verbose);
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   _override_set(
     "user",
     "level",
@@ -3502,7 +3940,8 @@ async function
     _wallet_name,
     _call_auth,
     _qr_support,
-    _target_networks) {
+    _target_networks,
+    _verbose) {
   let
     _msg,
     _rpc_results,
@@ -3512,11 +3951,29 @@ async function
     _wallet_seed,
     _wallet_password,
     _wallet_path;
-  _msg =
-    "Wallet credentials override " +
-    "function.";
-  _msg_info(
-    _msg);
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  if ( _verbose === "y" ) {
+    _msg =
+      "Wallet credentials override " +
+      "function.";
+    _msg_info(
+      _msg);
+  }
   _wallet_seed =
     "";
   const
@@ -3577,10 +4034,12 @@ async function
     "";
   if ( _call_auth == "y" ) {
     // undefined
-    _msg =
-      "Enabled call authentication.";
-    _msg_info(
-      _msg);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Enabled call authentication.";
+      _msg_info(
+        _msg);
+    }
     _wallet_path =
       _wallet_path_get(
         _wallet_app,
@@ -3725,9 +4184,22 @@ async function
     _network,
     _network_type,
     _rpc;
-  _verbose =
-    _verbose_check(
-      _verbose);
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   const
     _global =
       _global_get();
