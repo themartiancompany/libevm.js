@@ -386,27 +386,33 @@ async function
     _abi_type =
       typeof(
         _abi);
-  _msg =
-    "Checking validity of contract ABI " +
-    `path '${_abi}'.`;
-  _msg_info(
-    _msg);
-  if ( _abi_type === "undefined" ) {
+  if ( _verbose === "y" ) {
     _msg =
-      "Contract ABI undefined, " +
-      "auto-detecting.";
+      "Checking validity of contract ABI " +
+      `path '${_abi}'.`;
     _msg_info(
       _msg);
+  }
+  if ( _abi_type === "undefined" ) {
+    if ( _verbose === "y" ) {
+      _msg =
+        "Contract ABI undefined, " +
+        "auto-detecting.";
+      _msg_info(
+        _msg);
+    }
     _abi_get =
       true;
   }
   else if ( _abi_type === "string" ) {
     if ( _abi.length < 1 ) {
-      _msg =
-        "Contract ABI not specified, " +
-        "auto-detecting.";
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Contract ABI not specified, " +
+          "auto-detecting.";
+        _msg_info(
+          _msg);
+      }
       _abi_get =
         true;
     }
@@ -469,10 +475,12 @@ async function
           _network,            // chain id
           _version
         ];
-      _msg =
-        "Running '_data_get' with arguments:";
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Running '_data_get' with arguments:";
+        _msg_info(
+          _msg);
+      }
       const
         _global =
           _global_get();
@@ -1341,19 +1349,23 @@ function
   _wallet_app_get =
     false;
   if ( _wallet_app_type === "undefined" ) {
-    _msg =
-      "Wallet application undefined, auto-detecting.";
-    _msg_info(
-      _msg);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Wallet application undefined, auto-detecting.";
+      _msg_info(
+        _msg);
+    }
     _wallet_app_get =
       true;
   }
   else if ( _wallet_app_type === "string" ) {
     if (_wallet_app.length < 1 ) {
-      _msg =
-        "Wallet application not set, auto-detecting.";
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Wallet application is an empty string, auto-detecting.";
+        _msg_info(
+          _msg);
+      }
       _wallet_app_get =
         true;
     }
@@ -1380,11 +1392,13 @@ function
   if ( _wallet_app_get ) {
     _wallet_app =
       "evm-wallet";
-    _msg =
-      "Set wallet application " +
-      `'${_wallet_app}'.`;
-    _msg_info(
-      _msg);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Set wallet application " +
+        `'${_wallet_app}'.`;
+      _msg_info(
+        _msg);
+    }
   }
   return _wallet_app;
 }
@@ -1419,19 +1433,23 @@ function
   _wallet_name_get =
     false;
   if ( _wallet_name_type === "undefined" ) {
-    _msg =
-      "Wallet name undefined, auto-detecting.";
-    _msg_info(
-      _msg);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Wallet name undefined, auto-detecting.";
+      _msg_info(
+        _msg);
+    }
     _wallet_name_get =
       true;
   }
   else if ( _wallet_name_type === "string" ) {
     if (_wallet_name.length < 1 ) {
-      _msg =
-        "Wallet name not set, auto-detecting.";
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Wallet name not set, auto-detecting.";
+        _msg_info(
+          _msg);
+      }
       _wallet_name_get =
         true;
     }
@@ -1458,11 +1476,13 @@ function
   if ( _wallet_name_get ) {
     _wallet_name =
       "default";
-    _msg =
-      "Set wallet name " +
-      `'${_wallet_name}'.`;
-    _msg_info(
-      _msg);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Set wallet name " +
+        `'${_wallet_name}'.`;
+      _msg_info(
+        _msg);
+    }
   }
   return _wallet_name;
 }
@@ -2214,8 +2234,14 @@ async function
     _target_network =
       _rpcs[
         _target_network];
-    _msg_info(
-      _rpcs);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Received RPCs:";
+      _msg_info(
+        _msg);
+      _echo(
+        _rpcs);
+    }
     _target_network_type =
       typeof(
         _target_network);
