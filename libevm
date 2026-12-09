@@ -3302,12 +3302,29 @@ async function
   _deployments_dir_check(
     _deployments_dir,
     _app_name,
-    _user_level) {
+    _user_level,
+    _verbose) {
   let
     _deployments_dir_set,
     _evm_contract_deployments_dir,
     _evm_contracts_tools,
     _msg;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   _deployments_dir_set =
     false;
   _user_level =
