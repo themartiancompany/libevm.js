@@ -2021,10 +2021,14 @@ async function
 
 async function
   _evm_contracts_tools_check(
-    _evm_contracts_tools) {
+    _evm_contracts_tools,
+    _verbose) {
   let
     _import,
     _msg;
+  _verbose =
+    _verbose_check(
+      _verbose);
   _import =
     false;
   const
@@ -2032,11 +2036,13 @@ async function
       typeof(
         _evm_contracts_tools);
   if ( _evm_contracts_tools_type === "undefined" ) {
-    _msg =
-      "Function '_evm_contracts_tools' " +
-      "undefined, importing.";
-    _msg_info(
-      _msg);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Function '_evm_contracts_tools' " +
+        "undefined, importing.";
+      _msg_info(
+        _msg);
+    }
     _import =
       true;
   }
@@ -3335,11 +3341,13 @@ async function
       typeof(
         _deployments_dir);
   if ( _deployments_dir_type === "undefined" ) {
-    _msg =
-      "Deployments directory undefined, " +
-      "auto-detecting.";
-    _msg_info(
-      _msg);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Deployments directory undefined, " +
+        "auto-detecting.";
+      _msg_info(
+        _msg);
+    }
     _deployments_dir_set =
       true;
   }
@@ -3434,10 +3442,14 @@ async function
 
 async function
   _libevm_app_overrides_set(
-    _app_name) {
+    _app_name,
+    _verbose) {
   let
     _deployments_dir,
     _msg;
+  _verbose =
+    _verbose_check(
+      _verbose);
   _override_set(
     "user",
     "level",
@@ -3456,7 +3468,8 @@ async function
       _deployments_dir_check_args = [
         _deployments_dir,
         _app_name,
-        _user_level
+        _user_level,
+        _verbose
       ];
     _deployments_dir =
       await _deployments_dir_check.apply(
