@@ -690,27 +690,33 @@ async function
     _bytecode_type =
       typeof(
         _bytecode);
-  _msg =
-    "Checking validity of bytecode " +
-    `path '${_bytecode}'.`;
-  _msg_info(
-    _msg);
-  if ( _bytecode_type === "undefined" ) {
+  if ( _verbose === "y" ) {
     _msg =
-      "Contract bytecode undefined, " +
-      "auto-detecting.";
+      "Checking validity of bytecode " +
+      `path '${_bytecode}'.`;
     _msg_info(
       _msg);
+  }
+  if ( _bytecode_type === "undefined" ) {
+    if ( _verbose === "y" ) {
+      _msg =
+        "Contract bytecode undefined, " +
+        "auto-detecting.";
+      _msg_info(
+        _msg);
+    }
     _bytecode_get =
       true;
   }
   else if ( _bytecode_type === "string" ) {
     if ( _bytecode.length < 1 ) {
-      _msg =
-        "Contract bytecode not specified, " +
-        "auto-detecting.";
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Contract bytecode not specified, " +
+          "auto-detecting.";
+        _msg_info(
+          _msg);
+      }
       _bytecode_get =
         true;
     }
@@ -773,20 +779,22 @@ async function
           _network,            // chain id
           _version
         ];
-      _msg =
-        "Running '_data_get' with arguments:";
-      _msg_info(
-        _msg);
-      const
-        _global =
-          _global_get();
-      const
-        _quiet =
-          _global[
-            "quiet"];
-      if ( _quiet == "n" ) {
-        _echo(
-          _data_get_args);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Running '_data_get' with arguments:";
+        _msg_info(
+          _msg);
+        const
+          _global =
+            _global_get();
+        const
+          _quiet =
+            _global[
+              "quiet"];
+        if ( _quiet == "n" ) {
+          _echo(
+            _data_get_args);
+        }
       }
       _bytecode =
         _data_get.apply(
@@ -917,7 +925,9 @@ async function
           0);
         _echo2(
           _contract_version_check_args);
-        throw _msg;
+        _echo2(
+          _error);
+        throw _error;
       }
       const
         _contract_bytecode_get_args = [
@@ -1726,7 +1736,8 @@ function
     _path_join( [
       _homedir_get(),
       ".config",
-      _app ]);
+      _app
+    ]);
   if ( _qr_support == "y" ) {
     _config_dir =
       _path_join( [
@@ -1735,9 +1746,10 @@ function
   }
   const
     _secret_path =
-      _path_join( [
+      _path_join([
         _config_dir,
-        `${_wallet_name}-${_secret}.txt` ]);
+        `${_wallet_name}-${_secret}.txt`
+      ]);
   return _secret_path;
 }
 
@@ -2758,10 +2770,12 @@ async function
       typeof(
         _contract_address);
     if ( _contract_address_type === "string" ) {
-      _msg =
-        `Resolved address '${_contract_address}'`;
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          `Resolved address '${_contract_address}'`;
+        _msg_info(
+          _msg);
+      }
     }
     else {
       _msg =
@@ -3365,7 +3379,8 @@ async function
       _network,
       _contract_version,
       _user_level,
-      _deployments_dir
+      _deployments_dir,
+      _verbose
     ];
   try {
     _contract_address =
@@ -3392,12 +3407,14 @@ async function
   //     _get(
   //       _contract_short_name,
   //       "address");
-  _msg =
-    `Selected contract '${_contract_name}' ` +
-    `version '${_contract_version}' deployed ` +
-    `at address '${_contract_address}'`;
-  _msg_info(
-    _msg);
+  if ( _verbose === "y" ) {
+    _msg =
+      `Selected contract '${_contract_name}' ` +
+      `version '${_contract_version}' deployed ` +
+      `at address '${_contract_address}'`;
+    _msg_info(
+      _msg);
+  }
   _set(
     _contract_short_name,
     "address",
@@ -3465,8 +3482,6 @@ async function
       _network,
       _contract_version,
       _contracts_package,
-      _configuration_format,
-      _contracts_package,
       _user_level,
       _configuration_format,
       _config_file_path,
@@ -3509,8 +3524,6 @@ async function
       _network,
       _contract_version,
       _contracts_package,
-      _configuration_format,
-      _contracts_package,
       _user_level,
       _configuration_format,
       _config_file_path,
@@ -3552,8 +3565,6 @@ async function
       _contract_short_name,
       _network,
       _contract_version,
-      _contracts_package,
-      _configuration_format,
       _contracts_package,
       _user_level,
       _configuration_format,
@@ -3661,20 +3672,24 @@ async function
   }
   else if ( _address_type === "string" ) {
     if ( _address.length < 1 ) {
-      _msg =
-        "Wallet address not specified, " +
-        "determining.";
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Wallet address is an empty string, " +
+          "determining.";
+        _msg_info(
+          _msg);
+      }
       _address_derive =
         true;
     }
     else {
-      _msg =
-        "Selected address is " +
-        `'${_address}'.`;
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Selected address is " +
+          `'${_address}'.`;
+        _msg_info(
+          _msg);
+      }
     }
   }
   else {
@@ -4159,21 +4174,27 @@ async function
     _target_network =
       _target_networks[
         0];
+    const
+      _target_network_check_args = [
+        _target_network,
+        _verbose
+      ];
     try {
       _target_network =
-        await _target_network_check(
-          _target_network);
+        await _target_network_check.apply(
+          null,
+          _target_network_check_args);
     }
     catch(
       _error) {
       _msg =
         "Error running '_target_network_check' " +
-        "with parameters:";
+        "with arguments:";
       _msg_error(
         _msg,
         0);
       _echo2(
-        _target_network);
+        _target_network_check_args);
       _echo2(
         _error);
       throw _error;
@@ -4191,6 +4212,7 @@ async function
         "",             // _chain_id,
         "",             // _chain_name,
         "",             // _output_file
+        _verbose
       ];
     try {
       _wallet_address =
@@ -4214,10 +4236,12 @@ async function
     }
   }
   else if ( _call_auth == "n" ) {
-    _msg =
-      "Call authentication disabled.";
-    _msg_info(
-      _msg);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Call authentication disabled.";
+      _msg_info(
+        _msg);
+    }
     if ( typeof(
            wallet_seed) == "undefined" ) {
       wallet_seed =
@@ -4262,11 +4286,13 @@ async function
       "seed",
       _wallet_seed);
   }
-  _msg =
-    "Wallet credentials override " +
-    "function finished running.";
-  _msg_info(
-    _msg);
+  if ( _verbose === "y" ) {
+    _msg =
+      "Wallet credentials override " +
+      "function finished running.";
+    _msg_info(
+      _msg);
+  }
   return true;
 }
 
