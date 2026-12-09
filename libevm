@@ -371,7 +371,8 @@ async function
   catch(
     _error) {
     _msg =
-      "Error running '_verbose_check'.";
+      "Error running '_verbose_check' with " +
+      `argument '${_verbose}'.`;
     _msg_error(
       _msg,
       0);
@@ -1559,12 +1560,29 @@ function
   _wallet_path_get(
     _wallet_app,
     _wallet_name,
-    _qr_support) {
+    _qr_support,
+    _verbose) {
   let
     _msg,
     _wallet_app_get,
     _wallet_dir,
     _wallet_name_get;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   const
     _wallet_app_check_args = [
       _wallet_app,
@@ -2034,7 +2052,8 @@ function
 
 async function
   _target_network_check(
-    _target_network) {
+    _target_network,
+    _verbose) {
   let
     _msg,
     _target_network_get,
@@ -2042,49 +2061,73 @@ async function
     _target_network_starts_with,
     _target_network_type,
     _rpcs;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   _target_network_type =
     typeof(
       _target_network);
   _target_network_get =
     false;
   if ( _target_network_type === "undefined" ) {
-    _msg =
-      "Target network undefined, setting default " +
-      "(chain ID 1).";
-    _msg_info(
-      _msg);
-    _target_network_get =
-      true;
-  }
-  else if ( _target_network_type === "number" ||
-            _target_network_type === "bigint" ) {
-    _msg =
-      "Target network " +
-      `'${_target_network}' is a ` +
-      "Chain ID.";
-    _msg_info(
-      _msg);
-    _target_network_get =
-      true;
-  }
-  else if ( _target_network_type === "string" ) {
-    if ( _target_network.length < 1 ) {
+    if ( _verbose === "y" ) {
       _msg =
         "Target network undefined, setting default " +
         "(chain ID 1).";
       _msg_info(
         _msg);
+    }
+    _target_network_get =
+      true;
+  }
+  else if ( _target_network_type === "number" ||
+            _target_network_type === "bigint" ) {
+    if ( _verbose === "y" ) {
+      _msg =
+        "Target network " +
+        `'${_target_network}' is a ` +
+        "Chain ID.";
+      _msg_info(
+        _msg);
+    }
+    _target_network_get =
+      true;
+  }
+  else if ( _target_network_type === "string" ) {
+    if ( _target_network.length < 1 ) {
+      if ( _verbose === "y" ) {
+        _msg =
+          "Target network undefined, setting default " +
+          "(chain ID 1).";
+        _msg_info(
+          _msg);
+      }
       _target_network_get =
         true;
       }
     else {
       if ( _target_network.startsWith(
              "http") ) {
-        _msg =
-          "Selected target network is " +
-          `'${_target_network}'.`;
-        _msg_info(
-          _msg);
+        if ( _verbose === "y" ) {
+          _msg =
+            "Selected target network is " +
+            `'${_target_network}'.`;
+          _msg_info(
+            _msg);
+	}
       }
       else {
         _target_network_not_number =
@@ -2103,12 +2146,14 @@ async function
           throw _msg;
         }
         else {
-          _msg =
-            "Target network " +
-            `'${_target_network}' is a ` +
-            "Chain ID.";
-          _msg_info(
-            _msg);
+          if ( _verbose === "y" ) {
+            _msg =
+              "Target network " +
+              `'${_target_network}' is a ` +
+              "Chain ID.";
+            _msg_info(
+              _msg);
+	  }
           _target_network_get =
             true;
         }
@@ -2121,7 +2166,8 @@ async function
       `'${_target_network_type}' ` +
       "for variable '_target_network'.";
     _msg_error(
-      _msg);
+      _msg,
+      0);
     _echo2(
       _target_network);
     throw _msg;
@@ -2162,22 +2208,26 @@ async function
       typeof(
         _target_network);
     if ( _target_network_type === "array" ) {
-      _msg =
-        "Retrieved target network " +
-        "is an array, fixing.";
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Retrieved target network " +
+          "is an array, fixing.";
+        _msg_info(
+          _msg);
+      }
       _target_network =
         _target_network[
         0];
     }
     else if ( _target_network_type === "object" ) {
       if ( 0 in _target_network ) {
-        _msg =
-          "Retrieved target network " +
-          "is an object, fixing.";
-        _msg_info(
-          _msg);
+        if ( _verbose === "y" ) {
+          _msg =
+            "Retrieved target network " +
+            "is an object, fixing.";
+          _msg_info(
+            _msg);
+	}
         try {
           _target_network =
             _target_network[
@@ -2210,10 +2260,12 @@ async function
       }
     }
     else if ( _target_network_type === "string" ) {
-      _msg =
-        `Target network is '${_target_network}'`;
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          `Target network is '${_target_network}'`;
+        _msg_info(
+          _msg);
+      }
     }
     else {
       _msg =
@@ -3571,10 +3623,27 @@ async function
     _api_key,
     _chain_id,
     _chain_name,
-    _output_file) {
+    _output_file,
+    _verbose) {
   let
     _address_derive,
     _msg;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   const
     _address_type =
       typeof(
@@ -3626,21 +3695,27 @@ async function
     _address_get =
       _evm_wallet_module._address_get;
   if ( _address_derive ) {
+    const
+      _target_network_check_args = [
+        _target_network,
+        _verbose
+      ];
     try {
       _target_network =
-        await _target_network_check(
-          _target_network);
+        await _target_network_check.apply(
+          null,
+          _target_network_check_args);
     }
     catch(
       _error) {
       _msg =
         "Error running '_target_network_check' " +
-        "with parameters:";
+        "with arguments:";
       _msg_error(
         _msg,
         0);
       _echo2(
-        _target_network);
+        _target_network_check_args);
       _echo2(
         _error);
       throw _error;
@@ -4040,11 +4115,33 @@ async function
       _msg_info(
         _msg);
     }
-    _wallet_path =
-      _wallet_path_get(
+    const
+      _wallet_path_get_args = [
         _wallet_app,
         _wallet_name,
-        _qr_support);
+        _qr_support,
+        _verbose
+      ];
+    try {
+      _wallet_path =
+        _wallet_path_get.apply(
+          null,
+          _wallet_path_get_args);
+    }
+    catch(
+      _error) {
+      _msg =
+        "Error running '_wallet_path_get' " +
+        "with arguments:";
+      _msg_error(
+        _msg,
+        0);
+      _echo2(
+        _wallet_path_get_args);
+      _echo2(
+        _error);
+      throw _error;
+    }
     _wallet_seed =
       _secret_get(
         "seed",
