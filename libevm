@@ -1993,6 +1993,193 @@ function
         0]);
 }
 
+async function
+  _libevm_app_argv_args_check(
+    _argv_args,
+    _verbose) {
+  let
+    _argv_args_get,
+    _boolean_opts,
+    _boolean,
+    _is_boolean_included,
+    _msg,
+    _option,
+    _string_argument,
+    _libevm_app_string_argument;
+  _argv_args_get =
+    false;
+  const
+    _default = {
+      "booleans": [
+        "debug",
+        "h",
+        "help",
+        "v",
+        "verbose"
+      ],
+      "string":
+        true
+    };
+  const
+    _libevm_app_booleans = [
+      "u",
+      "user-level"
+    ];
+  const
+    _libevm_app_default = {
+      "booleans":
+        _libevm_booleans
+      "string":
+        true;
+    };
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  const
+    _argv_args_type =
+      typeof(
+        _argv_args);
+  if ( _argv_args_type === "undefined" ) {
+    if ( _verbose === "y" ) {
+      _msg =
+        "Command-line arguments parsing configuration " +
+        "object '_argv_args' is undefined, generating anew.";
+      _msg_info(
+        _msg);
+    }
+    _argv_args_get =
+      true;
+  }
+  else if ( _argv_args_type === "object" ) {
+    if ( _argv_args === null ) {
+      if ( _verbose === "y" ) {
+        _msg =
+          "Command-line arguments parsing configuration " +
+          "object '_argv_args' is null, generating anew.";
+        _msg_info(
+          _msg);
+      }
+      _argv_args_get =
+        true;
+    }
+    else {
+      _argv_args_keys =
+        Object.keys(
+          _argv_args);
+      if ( _argv_args_keys.length < 1 ) {
+        if ( _verbose === "y" ) {
+          _msg =
+            "Command-line argument parsing configuration " +
+            "object '_argv_args' is an empty object, " +
+            "generating anew.";
+          _msg_info(
+            _msg);
+	}
+        _argv_args_get =
+          true;
+      }
+    }
+  }
+  else if ( _argv_args_type === "string" ) {
+    if ( _argv_args.length < 1 ) {
+      if ( _verbose === "y" ) {
+        _msg =
+          "Command-line argument parsing configuration " +
+          "object '_argv_args' is an empty string, " +
+          "generating anew.";
+        _msg_info(
+          _msg);
+      }
+      _argv_args_get =
+        true;
+    }
+  }
+  else {
+    _msg =
+      "Command-line argument parsing configuration " +
+      "object '_argv_args' has type " +
+      `'${_argv_args_type}', but it should be an object like:`;
+      "of '_argv_get'.";
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
+  }
+  if ( _argv_args_get ) {
+    _argv_args =
+      _default;
+  }
+  for ( _option in _libevm_app_default ) {
+    if ( _option === "booleans" ) {
+      _boolean_opts =
+        _argv_args[
+          _option];
+      for ( _boolean of _libevm_app_booleans ) {
+        _is_boolean_included =
+          _boolean_opts.includes(
+            _boolean);
+        if ( ! _is_boolean_included ) {
+          _argv_args[
+            _option].push(
+              _boolean);
+          if ( _verbose === "y" ) {
+            _msg =
+              "Setting LibEVM command-line boolean option " +
+              `'${_boolean}'.`;
+            _msg_info(
+              _msg);
+          }
+        }
+        else {
+          if ( _verbose === "y" ) {
+            _msg =
+              "LibEVM command-line boolean option " +
+              `'${_boolean}' already included.`;
+            _msg_info(
+              _msg);
+          }
+        }
+      }
+    }
+    else if ( _option === "string" ) {
+      _string_argument =
+        _argv_args[
+          _option];
+      _libevm_app_string_argument =
+        _libevm_app_default[
+          _option];
+      if ( _string_argument !== _libevm_app_string_argument ) {
+        _argv_args[
+          option] =
+            _libevm_app_string_argument;
+          true;
+        if ( _verbose === "y" ) {
+          _msg =
+            "Setting command-line arguments to " +
+            "be always read as a string (to avoid issues " +
+            "with numbers parsing.";
+          _msg_info(
+            _msg);
+        }
+      }
+    }
+  }
+  return _argv_args;
+}
+
 function
   _libevm_app_cmdline_parse(
     _argv) {
@@ -2159,7 +2346,7 @@ async function
             `'${_target_network}'.`;
           _msg_info(
             _msg);
-	}
+        }
       }
       else {
         _target_network_not_number =
@@ -4499,11 +4686,12 @@ export {
   _evm_chains_db_path_get,
   _evm_chain_info_get,
   _evm_contracts_tools_check,
+  _libevm_app_argv_args_check,
   _libevm_app_cmdline_parse,
   _libevm_app_contract_setup,
+  _libevm_app_global_variables,
   _libevm_app_overrides_set,
   _libevm_cmdline_parse,
-  _libevm_app_global_variables,
   _libevm_global_variables,
   _libevm_url_parse,
   _rpc_backend_get,
@@ -4542,12 +4730,18 @@ export {
 //     _evm_chain_info_get,
 //   _evm_contracts_tools_check:
 //     _evm_contracts_tools_check,
+//   _libevm_app_argv_args_check:
+//     _libevm_app_argv_args_check,
 //   _libevm_app_cmdline_parse:
 //     _libevm_app_cmdline_parse,
-//   _libevm_cmdline_parse:
-//     _libevm_cmdline_parse,
+//   _libevm_app_contract_setup:
+//     _libevm_app_contract_setup,
 //   _libevm_app_global_variables:
 //     _libevm_app_global_variables,
+//   _libevm_app_overrides_set:
+//     _libevm_app_overrides_set,
+//   _libevm_cmdline_parse:
+//     _libevm_cmdline_parse,
 //   _libevm_global_variables:
 //     _libevm_global_variables,
 //   _libevm_url_parse:
